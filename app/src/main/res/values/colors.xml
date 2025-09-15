@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Legacy colors for backward compatibility -->
+    <color name="primary_color">#FF6750A4</color>
+    <color name="primary_variant">#FF625B71</color>
+    <color name="secondary_color">#FF7D5260</color>
+    <color name="background_color">#FFFEF7FF</color>
+    <color name="surface_color">#FFFEF7FF</color>
+    <color name="error_color">#FFBA1A1A</color>
+    <color name="text_primary">#FF1D1B20</color>
+    <color name="text_secondary">#FF49454F</color>
+    <color name="text_on_primary">#FFFFFFFF</color>
+    <color name="text_on_secondary">#FFFFFFFF</color>
+    <color name="text_on_background">#FF1D1B20</color>
+    <color name="text_on_surface">#FF1D1B20</color>
+    <color name="text_on_error">#FFFFFFFF</color>
+    
+    <!-- Material3 Light Theme Colors -->
+    <color name="md_theme_light_primary">#FF6750A4</color>
+    <color name="md_theme_light_onPrimary">#FFFFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#FFEADDFF</color>
+    <color name="md_theme_light_onPrimaryContainer">#FF21005D</color>
+    <color name="md_theme_light_secondary">#FF625B71</color>
+    <color name="md_theme_light_onSecondary">#FFFFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#FFE8DEF8</color>
+    <color name="md_theme_light_onSecondaryContainer">#FF1D192B</color>
+    <color name="md_theme_light_tertiary">#FF7D5260</color>
+    <color name="md_theme_light_onTertiary">#FFFFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#FFFFD8E4</color>
+    <color name="md_theme_light_onTertiaryContainer">#FF31111D</color>
+    <color name="md_theme_light_error">#FFBA1A1A</color>
+    <color name="md_theme_light_errorContainer">#FFFFDAD6</color>
+    <color name="md_theme_light_onError">#FFFFFFFF</color>
+    <color name="md_theme_light_onErrorContainer">#FF410002</color>
+    <color name="md_theme_light_background">#FFFEF7FF</color>
+    <color name="md_theme_light_onBackground">#FF1D1B20</color>
+    <color name="md_theme_light_surface">#FFFEF7FF</color>
+    <color name="md_theme_light_onSurface">#FF1D1B20</color>
+    <color name="md_theme_light_surfaceVariant">#FFE7E0EC</color>
+    <color name="md_theme_light_onSurfaceVariant">#FF49454F</color>
+    <color name="md_theme_light_outline">#FF79747E</color>
+    <color name="md_theme_light_outlineVariant">#FFCAC4D0</color>
+    <color name="md_theme_light_scrim">#FF000000</color>
+    <color name="md_theme_light_inverseSurface">#FF322F35</color>
+    <color name="md_theme_light_inverseOnSurface">#FFF5EFF7</color>
+    <color name="md_theme_light_inversePrimary">#FFD0BCFF</color>
+    <color name="md_theme_light_surfaceDim">#FFDED8E1</color>
+    <color name="md_theme_light_surfaceBright">#FFFEF7FF</color>
+    <color name="md_theme_light_surfaceContainerLowest">#FFFFFFFF</color>
+    <color name="md_theme_light_surfaceContainerLow">#FFF7F2FA</color>
+    <color name="md_theme_light_surfaceContainer">#FFF1ECF4</color>
+    <color name="md_theme_light_surfaceContainerHigh">#FFECE6F0</color>
+    <color name="md_theme_light_surfaceContainerHighest">#FFE6E0E9</color>
+    
+    <!-- Additional colors for existing layouts -->
+    <color name="canteen_red">#FFD32F2F</color>
+    <color name="text_dark">#FF212121</color>
+    <color name="background_gray">#FFF5F5F5</color>
+    <color name="border_gray">#FFE0E0E0</color>
+    <color name="unavailable_overlay">#80000000</color>
+</resources>

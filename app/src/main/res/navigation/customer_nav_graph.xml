@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/customer_nav_graph"
+    app:startDestination="@id/canteenFragment">
+
+    <!-- Home Tab Navigation -->
+    <fragment
+        android:id="@+id/canteenFragment"
+        android:name="com.example.preorder.fragments.CanteenFragment"
+        android:label="Select Canteen"
+        tools:layout="@layout/fragment_canteen">
+        <action
+            android:id="@+id/action_canteen_to_category"
+            app:destination="@id/categoryFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/categoryFragment"
+        android:name="com.example.preorder.fragments.CategoryFragment"
+        android:label="Categories"
+        tools:layout="@layout/fragment_category">
+        <argument
+            android:name="canteenId"
+            app:argType="integer" />
+        <argument
+            android:name="canteenName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_category_to_items"
+            app:destination="@id/itemFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/itemFragment"
+        android:name="com.example.preorder.fragments.ItemFragment"
+        android:label="Items"
+        tools:layout="@layout/fragment_item">
+        <argument
+            android:name="canteenId"
+            app:argType="integer" />
+        <argument
+            android:name="canteenName"
+            app:argType="string" />
+        <argument
+            android:name="categoryId"
+            app:argType="integer" />
+        <argument
+            android:name="categoryName"
+            app:argType="string" />
+    </fragment>
+
+    <!-- Bottom Navigation Destinations -->
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.preorder.fragments.CartFragment"
+        android:label="Cart"
+        tools:layout="@layout/fragment_cart" />
+
+    <fragment
+        android:id="@+id/ordersFragment"
+        android:name="com.example.preorder.fragments.OrdersFragment"
+        android:label="Orders"
+        tools:layout="@layout/fragment_orders" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.preorder.fragments.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+</navigation>
