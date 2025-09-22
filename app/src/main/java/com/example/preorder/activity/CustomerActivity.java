@@ -84,6 +84,38 @@ public class CustomerActivity extends AppCompatActivity implements CartManager.C
             // Setup BottomNavigationView with NavController
             NavigationUI.setupWithNavController(bottomNavigation, navController);
             
+            // Add debug logging for navigation item selection
+            bottomNavigation.setOnItemSelectedListener(item -> {
+                Log.d(TAG, "Bottom nav item selected: " + item.getTitle() + " (ID: " + item.getItemId() + ")");
+                
+                // Force navigation to the selected destination
+                int itemId = item.getItemId();
+                try {
+                    if (itemId == R.id.cartFragment) {
+                        Log.d(TAG, "Forcing navigation to cartFragment");
+                        navController.navigate(R.id.cartFragment);
+                        return true;
+                    } else if (itemId == R.id.ordersFragment) {
+                        Log.d(TAG, "Forcing navigation to ordersFragment");
+                        navController.navigate(R.id.ordersFragment);
+                        return true;
+                    } else if (itemId == R.id.profileFragment) {
+                        Log.d(TAG, "Forcing navigation to profileFragment");
+                        navController.navigate(R.id.profileFragment);
+                        return true;
+                    } else if (itemId == R.id.canteenFragment) {
+                        Log.d(TAG, "Forcing navigation to canteenFragment");
+                        navController.navigate(R.id.canteenFragment);
+                        return true;
+                    }
+                } catch (Exception e) {
+                    Log.e(TAG, "Navigation failed", e);
+                }
+                
+                return false;
+            });
+            
+            
             // Add destination changed listener to handle nested navigation properly
             navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
                 int destinationId = destination.getId();

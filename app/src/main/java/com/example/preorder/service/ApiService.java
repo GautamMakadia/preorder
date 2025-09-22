@@ -9,6 +9,8 @@ import com.example.preorder.schema.cart.CartItemRemoveResponse;
 import com.example.preorder.schema.category.CategoryResponse;
 import com.example.preorder.schema.customer.CustomerResponse;
 import com.example.preorder.schema.item.ItemResponse;
+import com.example.preorder.schema.order.OrderRequest;
+import com.example.preorder.schema.order.OrderResponse;
 
 import java.util.List;
 
@@ -61,4 +63,12 @@ public interface ApiService {
     // Remove item from cart
     @DELETE("cart/{id}")
     Call<CartItemRemoveResponse> removeFromCart(@Path("id") Long cartItemId);
+    
+    // Create order
+    @POST("order")
+    Call<OrderResponse> createOrder(@Body OrderRequest orderRequest);
+    
+    // Get user orders
+    @GET("order/customer/today")
+    Call<List<OrderResponse>> getOrders();
 }

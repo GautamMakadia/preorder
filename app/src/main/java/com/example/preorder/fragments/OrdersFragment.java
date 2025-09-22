@@ -15,9 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.preorder.R;
-// import com.example.preorder.adapters.OrderAdapter;
+import com.example.preorder.adapters.OrderAdapter;
 import com.example.preorder.api.ApiClient;
-// import com.example.preorder.models.Order;
+import com.example.preorder.schema.order.OrderResponse;
 import com.example.preorder.service.ApiService;
 import com.example.preorder.utils.SessionManager;
 
@@ -38,6 +38,8 @@ public class OrdersFragment extends Fragment {
     private TextView emptyOrdersText;
     
     private ApiService apiService;
+    private OrderAdapter orderAdapter;
+    private List<OrderResponse> orders;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -78,6 +80,25 @@ public class OrdersFragment extends Fragment {
     private void setupRecyclerView() {
         LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
         ordersRecyclerView.setLayoutManager(layoutManager);
+        
+        orders = new ArrayList<>();
+        orderAdapter = new OrderAdapter(getContext(), orders);
+        ordersRecyclerView.setAdapter(orderAdapter);
+        
+        // Set click listener for order cards
+        orderAdapter.setOnOrderClickListener(order -> {
+            // Navigate to order detail fragment
+            Bundle args = new Bundle();
+            args.putLong("order_id", order.getId());
+            
+            try {
+                androidx.navigation.Navigation.findNavController(requireView())
+                    .navigate(R.id.action_orders_to_order_detail, args);
+            } catch (Exception e) {
+                Log.e(TAG, "Navigation to order detail failed", e);
+            }
+        });
+        
         Log.d(TAG, "RecyclerView setup completed");
     }
 
@@ -85,15 +106,9 @@ public class OrdersFragment extends Fragment {
         Log.d(TAG, "Loading orders from API");
         showLoading(true);
         
-        // TODO: Replace with actual API call when endpoint is available
-        // For now, show empty state
-        showLoading(false);
-        showEmptyState();
-        
-        /*
-        apiService.getUserOrders().enqueue(new Callback<List<Order>>() {
+        apiService.getOrders().enqueue(new Callback<List<OrderResponse>>() {
             @Override
-            public void onResponse(Call<List<Order>> call, Response<List<Order>> response) {
+            public void onResponse(Call<List<OrderResponse>> call, Response<List<OrderResponse>> response) {
                 if (getContext() == null) return;
                 
                 Log.d(TAG, "API Response received. Success: " + response.isSuccessful());
@@ -116,7 +131,7 @@ public class OrdersFragment extends Fragment {
             }
 
             @Override
-            public void onFailure(Call<List<Order>> call, Throwable t) {
+            public void onFailure(Call<List<OrderResponse>> call, Throwable t) {
                 if (getContext() == null) return;
                 
                 Log.e(TAG, "API call failed", t);
@@ -124,7 +139,6 @@ public class OrdersFragment extends Fragment {
                 showError("Network error. Please check your connection and try again.");
             }
         });
-        */
     }
 
     private void showLoading(boolean show) {
